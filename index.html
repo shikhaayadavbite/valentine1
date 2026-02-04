@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#fde2e4,#f8edeb);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.container{
+background:#fff;
+padding:50px;
+border-radius:30px;
+width:90%;
+max-width:900px;
+text-align:center;
+box-shadow:0 30px 60px rgba(0,0,0,0.12);
+animation:fadeIn 1.5s ease;
+position:relative;
+}
+
+h1{color:#d6336c;font-size:2.5rem;margin-bottom:15px}
+p{color:#555}
+
+.illustration{
+font-size:90px;
+animation:float 3s ease-in-out infinite;
+}
+
+.buttons{margin-top:30px;position:relative;height:80px}
+
+button{
+padding:15px 40px;
+border-radius:30px;
+border:none;
+font-size:1.1rem;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yesBtn{
+background:#ff8fab;
+color:#fff;
+}
+
+#yesBtn:hover{transform:scale(1.1)}
+
+#noBtn{
+background:#ffd6e0;
+color:#333;
+position:absolute;
+left:160px;
+}
+
+.hidden{display:none}
+
+.result{margin-top:30px;animation:fadeIn 1s ease}
+
+.result h2{color:#e63946;margin-bottom:10px}
+
+.gifts{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.gift{
+background:#fff0f3;
+padding:25px;
+border-radius:25px;
+width:230px;
+cursor:pointer;
+transition:0.4s;
+position:relative;
+}
+
+.gift span{font-size:45px}
+
+.gift p{
+margin-top:15px;
+font-size:0.9rem;
+display:none;
+color:#444;
+}
+
+.gift.open{
+background:#ffe5ec;
+transform:translateY(-10px);
+}
+
+.gift.open p{display:block}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+opacity:0.6;
+}
+
+.music{
+position:absolute;
+top:20px;
+right:20px;
+font-size:14px;
+cursor:pointer;
+color:#d6336c;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:0}
+10%{opacity:1}
+100%{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_8a8b1c7c88.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="music" onclick="toggleMusic()">🎶 Play music</div>
+
+  <div class="illustration">👦🏻💗👧🏻</div>
+  <h1>Rishabh, will you be my Valentine?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 🙃</button>
+  </div>
+
+  <div class="result hidden" id="result">
+    <div class="illustration">💑</div>
+    <h2>You said YES 💘</h2>
+    <p>Open your gifts 🎁</p>
+
+    <div class="gifts">
+      <div class="gift">
+        <span>💌</span>
+        <p>
+          We came into a relationship on 13 December.<br>
+          That day quietly changed everything,<br>
+          and I’ve been choosing you ever since.
+        </p>
+      </div>
+
+      <div class="gift">
+        <span>🧸</span>
+        <p>
+          On 5 January, I got the most precious memories from you.<br>
+          Moments I still replay in my heart.
+        </p>
+      </div>
+
+      <div class="gift">
+        <span>📸</span>
+        <p>
+          Every moment with you feels like a memory<br>
+          I want to keep forever.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const noBtn=document.getElementById('noBtn');
+const yesBtn=document.getElementById('yesBtn');
+const result=document.getElementById('result');
+const music=document.getElementById('bgMusic');
+
+noBtn.addEventListener('mouseover',()=>{
+  const x=Math.random()*300-150;
+  const y=Math.random()*200-100;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+yesBtn.addEventListener('click',()=>{
+  document.querySelector('.buttons').classList.add('hidden');
+  result.classList.remove('hidden');
+  music.play();
+});
+
+document.querySelectorAll('.gift').forEach(gift=>{
+  gift.addEventListener('click',()=>{
+    gift.classList.toggle('open');
+  });
+});
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+  }else{
+    music.pause();
+  }
+}
+
+// Floating hearts
+setInterval(()=>{
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.innerHTML='💖';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(Math.random()*20+15)+'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
